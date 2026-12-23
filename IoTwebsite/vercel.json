@@ -1,0 +1,35 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "backend/dist",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/proxy?prefix=api&path=:path*"
+    },
+    {
+      "source": "/professors",
+      "destination": "/api/proxy?prefix=professors"
+    },
+    {
+      "source": "/professors/:path*",
+      "destination": "/api/proxy?prefix=professors&path=:path*"
+    },
+    {
+      "source": "/staff",
+      "destination": "/api/proxy?prefix=staff"
+    },
+    {
+      "source": "/staff/:path*",
+      "destination": "/api/proxy?prefix=staff&path=:path*"
+    },
+    {
+      "source": "/uploads/:path*",
+      "destination": "/api/proxy?prefix=uploads&path=:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
