@@ -33,7 +33,8 @@ const db = mysql.createConnection({
     port: Number(process.env.DB_PORT || 3306),
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME
+    database: process.env.DB_NAME,
+    charset: "utf8mb4"
 });
 
 db.connect(err => {
@@ -41,6 +42,12 @@ db.connect(err => {
         console.error("❌ MySQL Connection Error:", err);
         return;
     }
+
+    db.query("SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci", setNamesError => {
+        if (setNamesError) {
+            console.error("❌ UTF-8 setup error:", setNamesError);
+        }
+    });
     console.log("✅ MySQL Connected");
 });
 
@@ -572,22 +579,13 @@ app.delete("/api/curriculum/:program/:year/courses/:id", (req, res) => {
 });
 
 // 🚀 Start Server
-// 1. สั่งให้ Express ให้บริการไฟล์ Static จากโฟลเดอร์ dist (ไฟล์หน้าเว็บ React)
-app.use(express.static(path.join(__dirname, "dist")));
-
-// 2. Catch-all Route: ถ้าผู้ใช้เข้า URL อื่นๆ ที่ไม่ใช่ API ให้ส่งไฟล์ index.html ของ React ไปให้
-// (สิ่งนี้จำเป็นมาก เพื่อให้ React Router เปลี่ยนหน้าเว็บได้โดยไม่ติด Error 404)
-app.get(/.*/, (req, res) => {
-    res.sendFile(path.join(__dirname, "dist", "index.html"));
-});
-
-// ==========================================
-
-// 🚀 Start Server
-// (คุณสามารถเปลี่ยนเลข 3001 เป็น 7300 ได้เลยถ้าต้องการล็อคพอร์ตไว้ในโค้ด)
-const PORT = process.env.PORT || 3001;
-app.listen(PORT, () => {
-    console.log(`🚀 Server running on port ${PORT}`);
-});
+// Start an HTTP listener only when this file is executed directly.
+// Vercel imports the Express app through api/index.js instead.
+if (require.main === module) {
+    const PORT = process.env.PORT || 3001;
+    app.listen(PORT, () => {
+        console.log(`🚀 Server running on port ${PORT}`);
+    });
+}
 
 module.exports = app;
