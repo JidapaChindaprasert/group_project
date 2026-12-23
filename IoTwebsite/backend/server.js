@@ -3,6 +3,7 @@ const mysql = require("mysql2");
 const cors = require("cors");
 const multer = require("multer");
 const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, ".env") });
 
 const app = express();
 app.use(cors());
@@ -27,18 +28,12 @@ app.post("/api/upload", upload.single("image"), (req, res) => {
 });
 
 // 🔗 MySQL Connection
-// const db = mysql.createConnection({
-//     host: "localhost",
-//     user: "st67050066_iot_website",
-//     password: "TvQa6dZKVCEAtd8s75F9",
-//     database: "st67050066_iot_website"
-// });
-
 const db = mysql.createConnection({
-    host: "localhost",
-    user: "root",
-    password: "Pern06006^_^", // Your local password
-    database: "iotwebsite"      // Your local database name
+    host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT || 3306),
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME
 });
 
 db.connect(err => {
