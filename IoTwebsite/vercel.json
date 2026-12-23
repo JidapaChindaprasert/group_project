@@ -4,6 +4,30 @@
     "outputDirectory": "backend/dist",
     "rewrites": [
         {
+            "source": "/api/(.*)",
+            "destination": "/api/index.js"
+        },
+        {
+            "source": "/professors/(.*)",
+            "destination": "/api/index.js"
+        },
+        {
+            "source": "/professors",
+            "destination": "/api/index.js"
+        },
+        {
+            "source": "/staff/(.*)",
+            "destination": "/api/index.js"
+        },
+        {
+            "source": "/staff",
+            "destination": "/api/index.js"
+        },
+        {
+            "source": "/uploads/(.*)",
+            "destination": "/api/index.js"
+        },
+        {
             "source": "/(.*)",
             "destination": "/index.html"
         }
